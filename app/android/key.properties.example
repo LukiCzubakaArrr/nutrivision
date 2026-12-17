@@ -1,0 +1,6 @@
+# Copy to android/key.properties (never commit android/key.properties or *.jks to Git).
+storePassword=REPLACE_WITH_STORE_PASSWORD
+keyPassword=REPLACE_WITH_KEY_PASSWORD
+keyAlias=nutrivision-release
+storeFile=../keystore/nutrivision-release.jks
+

@@ -1,0 +1,298 @@
+{
+  "version": "1.0.0",
+  "source": "USDA FoodData Central SR Legacy",
+  "license": "CC0 1.0 Universal (Public Domain)",
+  "foods": [
+    {
+      "id": "usda_171477",
+      "external_id": "171477",
+      "name_en": "Chicken breast, meat only, roasted",
+      "name_pl": "Pierś z kurczaka pieczona",
+      "kcal_100g": 165.0,
+      "protein_100g": 31.0,
+      "fat_100g": 3.57,
+      "carbs_100g": 0.0
+    },
+    {
+      "id": "usda_171077",
+      "external_id": "171077",
+      "name_en": "Chicken breast, skinless, boneless, raw",
+      "name_pl": "Pierś z kurczaka surowa",
+      "kcal_100g": 120.0,
+      "protein_100g": 22.5,
+      "fat_100g": 2.62,
+      "carbs_100g": 0.0
+    },
+    {
+      "id": "usda_168878",
+      "external_id": "168878",
+      "name_en": "White rice, long-grain, cooked",
+      "name_pl": "Ryż biały długoziarnisty gotowany",
+      "kcal_100g": 130.0,
+      "protein_100g": 2.69,
+      "fat_100g": 0.28,
+      "carbs_100g": 28.2
+    },
+    {
+      "id": "usda_169756",
+      "external_id": "169756",
+      "name_en": "White rice, long-grain, dry",
+      "name_pl": "Ryż biały suchy",
+      "kcal_100g": 365.0,
+      "protein_100g": 7.13,
+      "fat_100g": 0.66,
+      "carbs_100g": 80.0
+    },
+    {
+      "id": "usda_169704",
+      "external_id": "169704",
+      "name_en": "Brown rice, long-grain, cooked",
+      "name_pl": "Ryż brązowy gotowany",
+      "kcal_100g": 123.0,
+      "protein_100g": 2.74,
+      "fat_100g": 0.97,
+      "carbs_100g": 25.6
+    },
+    {
+      "id": "usda_169967",
+      "external_id": "169967",
+      "name_en": "Broccoli, cooked, boiled, drained",
+      "name_pl": "Brokuły gotowane",
+      "kcal_100g": 35.0,
+      "protein_100g": 2.38,
+      "fat_100g": 0.41,
+      "carbs_100g": 7.18
+    },
+    {
+      "id": "usda_170379",
+      "external_id": "170379",
+      "name_en": "Broccoli, raw",
+      "name_pl": "Brokuły surowe",
+      "kcal_100g": 34.0,
+      "protein_100g": 2.82,
+      "fat_100g": 0.37,
+      "carbs_100g": 6.64
+    },
+    {
+      "id": "usda_173904",
+      "external_id": "173904",
+      "name_en": "Oats, regular and quick, dry",
+      "name_pl": "Płatki owsiane suche",
+      "kcal_100g": 379.0,
+      "protein_100g": 13.2,
+      "fat_100g": 6.52,
+      "carbs_100g": 67.7
+    },
+    {
+      "id": "usda_171265",
+      "external_id": "171265",
+      "name_en": "Milk, whole, 3.25% milkfat",
+      "name_pl": "Mleko pełne 3,25%",
+      "kcal_100g": 61.0,
+      "protein_100g": 3.15,
+      "fat_100g": 3.25,
+      "carbs_100g": 4.8
+    },
+    {
+      "id": "usda_173424",
+      "external_id": "173424",
+      "name_en": "Egg, whole, hard-boiled",
+      "name_pl": "Jajko kurze gotowane na twardo",
+      "kcal_100g": 155.0,
+      "protein_100g": 12.6,
+      "fat_100g": 10.6,
+      "carbs_100g": 1.12
+    },
+    {
+      "id": "usda_171287",
+      "external_id": "171287",
+      "name_en": "Egg, whole, raw, fresh",
+      "name_pl": "Jajko kurze surowe",
+      "kcal_100g": 143.0,
+      "protein_100g": 12.6,
+      "fat_100g": 9.51,
+      "carbs_100g": 0.72
+    },
+    {
+      "id": "usda_173944",
+      "external_id": "173944",
+      "name_en": "Banana, raw",
+      "name_pl": "Banan surowy",
+      "kcal_100g": 89.0,
+      "protein_100g": 1.09,
+      "fat_100g": 0.33,
+      "carbs_100g": 22.8
+    },
+    {
+      "id": "usda_171688",
+      "external_id": "171688",
+      "name_en": "Apple, raw, with skin",
+      "name_pl": "Jabłko surowe ze skórką",
+      "kcal_100g": 52.0,
+      "protein_100g": 0.26,
+      "fat_100g": 0.17,
+      "carbs_100g": 13.8
+    },
+    {
+      "id": "usda_175168",
+      "external_id": "175168",
+      "name_en": "Salmon, Atlantic, farmed, cooked, dry heat",
+      "name_pl": "Łosoś atlantycki pieczony",
+      "kcal_100g": 206.0,
+      "protein_100g": 22.1,
+      "fat_100g": 12.4,
+      "carbs_100g": 0.0
+    },
+    {
+      "id": "usda_175167",
+      "external_id": "175167",
+      "name_en": "Salmon, Atlantic, farmed, raw",
+      "name_pl": "Łosoś atlantycki surowy",
+      "kcal_100g": 208.0,
+      "protein_100g": 20.4,
+      "fat_100g": 13.4,
+      "carbs_100g": 0.0
+    },
+    {
+      "id": "usda_170026",
+      "external_id": "170026",
+      "name_en": "Potatoes, flesh and skin, raw",
+      "name_pl": "Ziemniaki surowe",
+      "kcal_100g": 77.0,
+      "protein_100g": 2.05,
+      "fat_100g": 0.09,
+      "carbs_100g": 17.5
+    },
+    {
+      "id": "usda_170439",
+      "external_id": "170439",
+      "name_en": "Potatoes, boiled, cooked in skin",
+      "name_pl": "Ziemniaki gotowane",
+      "kcal_100g": 78.0,
+      "protein_100g": 2.86,
+      "fat_100g": 0.1,
+      "carbs_100g": 17.2
+    },
+    {
+      "id": "usda_170457",
+      "external_id": "170457",
+      "name_en": "Tomatoes, red, ripe, raw",
+      "name_pl": "Pomidor surowy",
+      "kcal_100g": 18.0,
+      "protein_100g": 0.88,
+      "fat_100g": 0.2,
+      "carbs_100g": 3.89
+    },
+    {
+      "id": "usda_168409",
+      "external_id": "168409",
+      "name_en": "Cucumber, with peel, raw",
+      "name_pl": "Ogórek świeży ze skórką",
+      "kcal_100g": 15.0,
+      "protein_100g": 0.65,
+      "fat_100g": 0.11,
+      "carbs_100g": 3.63
+    },
+    {
+      "id": "usda_170903",
+      "external_id": "170903",
+      "name_en": "Yogurt, Greek, plain, lowfat",
+      "name_pl": "Jogurt grecki naturalny niskotłuszczowy",
+      "kcal_100g": 73.0,
+      "protein_100g": 9.95,
+      "fat_100g": 1.92,
+      "carbs_100g": 3.94
+    },
+    {
+      "id": "usda_171284",
+      "external_id": "171284",
+      "name_en": "Yogurt, plain, whole milk",
+      "name_pl": "Jogurt naturalny pełnotłusty",
+      "kcal_100g": 61.0,
+      "protein_100g": 3.47,
+      "fat_100g": 3.25,
+      "carbs_100g": 4.66
+    },
+    {
+      "id": "usda_172182",
+      "external_id": "172182",
+      "name_en": "Cottage cheese, lowfat, 2% milkfat",
+      "name_pl": "Serek wiejski 2%",
+      "kcal_100g": 81.0,
+      "protein_100g": 10.4,
+      "fat_100g": 2.27,
+      "carbs_100g": 4.76
+    },
+    {
+      "id": "usda_171413",
+      "external_id": "171413",
+      "name_en": "Olive oil, salad or cooking",
+      "name_pl": "Oliwa z oliwek",
+      "kcal_100g": 884.0,
+      "protein_100g": 0.0,
+      "fat_100g": 100.0,
+      "carbs_100g": 0.0
+    },
+    {
+      "id": "usda_173410",
+      "external_id": "173410",
+      "name_en": "Butter, salted",
+      "name_pl": "Masło solone",
+      "kcal_100g": 717.0,
+      "protein_100g": 0.85,
+      "fat_100g": 81.1,
+      "carbs_100g": 0.06
+    },
+    {
+      "id": "usda_172421",
+      "external_id": "172421",
+      "name_en": "Lentils, mature seeds, cooked, boiled",
+      "name_pl": "Soczewica gotowana",
+      "kcal_100g": 116.0,
+      "protein_100g": 9.02,
+      "fat_100g": 0.38,
+      "carbs_100g": 20.1
+    },
+    {
+      "id": "usda_171705",
+      "external_id": "171705",
+      "name_en": "Avocado, raw",
+      "name_pl": "Awokado surowe",
+      "kcal_100g": 160.0,
+      "protein_100g": 2.0,
+      "fat_100g": 14.7,
+      "carbs_100g": 8.53
+    },
+    {
+      "id": "usda_170567",
+      "external_id": "170567",
+      "name_en": "Almonds, raw",
+      "name_pl": "Migdały",
+      "kcal_100g": 579.0,
+      "protein_100g": 21.2,
+      "fat_100g": 49.9,
+      "carbs_100g": 21.6
+    },
+    {
+      "id": "usda_172686",
+      "external_id": "172686",
+      "name_en": "Bread, wheat",
+      "name_pl": "Chleb pszenny",
+      "kcal_100g": 274.0,
+      "protein_100g": 10.7,
+      "fat_100g": 4.53,
+      "carbs_100g": 47.5
+    },
+    {
+      "id": "usda_167820",
+      "external_id": "167820",
+      "name_en": "Pork loin, cooked, broiled",
+      "name_pl": "Schab wieprzowy pieczony",
+      "kcal_100g": 242.0,
+      "protein_100g": 27.3,
+      "fat_100g": 13.9,
+      "carbs_100g": 0.0
+    }
+  ]
+}
+

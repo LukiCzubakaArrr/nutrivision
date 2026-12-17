@@ -1,0 +1,409 @@
+{
+  "@@locale": "pl",
+  "appTitle": "NutriVision AI",
+  "demoBadge": "TRYB DEMO • PRZYKŁAD OFFLINE",
+  "demoModeTitle": "Tryb demo",
+  "demoModeSubtitle": "Przejrzyj przykładową estymację posiłku bez sieci i kluczy API.",
+  "demoOpenCta": "Otwórz tryb demo",
+  "demoExitCta": "Wyjdź z trybu demo",
+  "demoEditAndSaveCta": "Edytuj i zapisz posiłek demo",
+  "demoSampleSelectorLabel": "Wybierz przykładowy posiłek",
+  "demoEstimateDisclaimer": "Wynik jest szacunkiem. Sprawdź składniki i porcje.",
+  "demoOfflineNotice": "Działa całkowicie offline na danych przykładowych. Zdjęcia ani dane nie są wysyłane.",
+  "demoNoFakeAnalysisNotice": "Tryb demo nie udaje analizy AI dla dowolnych zdjęć.",
+  "onboardingTitle": "Witaj w NutriVision AI",
+  "onboardingSubtitle": "Lokalny dziennik żywieniowy z analizą zdjęć posiłków. Twoje dane zostają na urządzeniu.",
+  "onboardingStepInfo": "Krok 1 z 2: Wybierz język lub sprawdź tryb demo.",
+  "onboardingGoalsTitle": "Dzienne cele (opcjonalne)",
+  "onboardingGoalsSubtitle": "Wpisz własne cele lub pomiń. Aplikacja nie układa diet ani nie udziela porad medycznych.",
+  "onboardingNext": "Dalej",
+  "onboardingBack": "Wstecz",
+  "onboardingSaveStart": "Zapisz i rozpocznij",
+  "onboardingStartDemo": "Wypróbuj tryb demo",
+  "onboardingSkip": "Przejdź do aplikacji",
+  "onboardingLanguageLabel": "Język",
+  "goalKcalLabel": "Dzienny cel kalorii (kcal, opcjonalnie)",
+  "goalProteinLabel": "Cel białka (g, opcjonalnie)",
+  "goalFatLabel": "Cel tłuszczów (g, opcjonalnie)",
+  "goalCarbsLabel": "Cel węglowodanów (g, opcjonalnie)",
+  "goalWaterLabel": "Cel nawodnienia (ml, opcjonalnie)",
+  "goalPositiveError": "Wpisz dodatnią liczbę lub pozostaw puste.",
+  "navHome": "Start",
+  "navDiary": "Dziennik",
+  "navStats": "Statystyki",
+  "navSettings": "Ustawienia",
+  "navAddMealTooltip": "Dodaj posiłek",
+  "homeTitle": "Dzisiaj",
+  "homeGoalSummary": "Dzienny cel kalorii: {kcal} kcal",
+  "@homeGoalSummary": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNoGoalSet": "Nie ustawiono jeszcze dziennego celu kalorii.",
+  "homeOpenDemo": "Zobacz przykładowy posiłek",
+  "homeGoToAdd": "Dodaj posiłek",
+  "dashboardConsumedLabel": "Zjedzono",
+  "dashboardRemainingLabel": "Pozostało",
+  "dashboardExceededLabel": "Przekroczono",
+  "dashboardGoalLabel": "Cel: {kcal} kcal",
+  "@dashboardGoalLabel": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardProteinLabel": "Białko",
+  "dashboardFatLabel": "Tłuszcz",
+  "dashboardCarbsLabel": "Węglowodany",
+  "dashboardMacroProgress": "{value} / {goal} g",
+  "@dashboardMacroProgress": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardMacroValue": "{value} g",
+  "@dashboardMacroValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardMealsHeader": "Posiłki w wybranym dniu",
+  "dashboardNoMeals": "Brak posiłków zapisanych dla tego dnia.",
+  "dashboardWaterTitle": "Nawodnienie",
+  "dashboardWaterProgress": "{ml} / {goal} ml",
+  "@dashboardWaterProgress": {
+    "placeholders": {
+      "ml": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardWaterValue": "{ml} ml",
+  "@dashboardWaterValue": {
+    "placeholders": {
+      "ml": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardWaterStageNote": "Dotknij, aby zarządzać nawodnieniem lub dodać porcję.",
+  "waterTitle": "Nawodnienie",
+  "waterQuickAddLabel": "Szybkie dodanie",
+  "waterQuickAmount": "+{ml} ml",
+  "@waterQuickAmount": {
+    "placeholders": {
+      "ml": {
+        "type": "int"
+      }
+    }
+  },
+  "waterCustomLabel": "Własna porcja (ml)",
+  "waterAddCta": "Dodaj wodę",
+  "waterUndoCta": "Cofnij",
+  "waterAddedMessage": "Dodano {ml} ml.",
+  "@waterAddedMessage": {
+    "placeholders": {
+      "ml": {
+        "type": "int"
+      }
+    }
+  },
+  "waterValidationMl": "Wpisz ml > 0 i <= 10000.",
+  "waterHistoryHeader": "Wpisy w wybranym dniu",
+  "waterEmpty": "Brak wpisów nawodnienia dla tego dnia.",
+  "waterDeleteTooltip": "Usuń wpis wody",
+  "weightTitle": "Masa ciała",
+  "weightAddTitle": "Dodaj pomiar",
+  "weightEditTitle": "Edytuj pomiar",
+  "weightKgLabel": "Masa ciała (kg)",
+  "weightDateLabel": "Data",
+  "weightSaveCta": "Zapisz pomiar",
+  "weightValidationKg": "Wpisz masę > 0 i <= 500 kg.",
+  "weightLatestLabel": "Ostatni pomiar: {kg} kg",
+  "@weightLatestLabel": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "weightTrendChartLabel": "Trend masy ciała z dni z pomiarami (dni bez wpisu pominięte)",
+  "weightEmpty": "Brak zapisanych pomiarów masy ciała.",
+  "weightDeleteConfirmTitle": "Usunąć pomiar?",
+  "weightDeleteConfirmBody": "Ten pomiar masy ciała zostanie trwale usunięty.",
+  "statsTitle": "Statystyki",
+  "statsWindow7Days": "7 dni",
+  "statsWindow30Days": "30 dni",
+  "statsEmpty": "Brak posiłków, wody ani pomiarów wagi z ostatnich {days} dni.",
+  "@statsEmpty": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "statsAveragesTitle": "Średnie (wyłącznie z dni z wpisami)",
+  "statsDaysWithMeals": "{count} z {days} dni z posiłkami",
+  "@statsDaysWithMeals": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "statsAvgKcal": "Śr. kcal: {kcal} kcal",
+  "@statsAvgKcal": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "statsAvgMacros": "Śr. makro: B {protein} g • T {fat} g • W {carbs} g",
+  "@statsAvgMacros": {
+    "placeholders": {
+      "protein": {
+        "type": "String"
+      },
+      "fat": {
+        "type": "String"
+      },
+      "carbs": {
+        "type": "String"
+      }
+    }
+  },
+  "statsAvgWater": "Śr. woda ({count} dni): {ml} ml",
+  "@statsAvgWater": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "ml": {
+        "type": "String"
+      }
+    }
+  },
+  "statsNoWaterData": "Brak wpisów wody w tym oknie.",
+  "statsNoWeightData": "Brak pomiarów wagi w tym oknie.",
+  "statsCaloriesChartTitle": "Dzienne kalorie (brak wpisu odróżniony od zera)",
+  "statsWaterChartTitle": "Dzienne nawodnienie (ml)",
+  "statsWeightChartTitle": "Trend masy ciała (kg)",
+  "statsOpenWater": "Dziennik wody",
+  "statsOpenWeight": "Pomiary wagi",
+  "settingsTrackingSection": "Śledzenie",
+  "settingsResetButton": "Usuń wszystkie lokalne dane",
+  "settingsResetConfirmTitle": "Usunąć wszystkie lokalne dane?",
+  "settingsResetConfirmBody": "Wszystkie posiłki, składniki, wpisy wody, pomiary masy ciała, cele oraz pliki tymczasowe na tym urządzeniu zostaną trwale usunięte.",
+  "settingsResetConfirmAction": "Usuń wszystko",
+  "settingsResetDoneMessage": "Usunięto wszystkie lokalne dane.",
+  "settingsStageNote": "Bez kont, bez reklam i bez chmury. Wszystkie dane żywieniowe pozostają lokalnie na tym urządzeniu.",
+  "dayPreviousTooltip": "Poprzedni dzień",
+  "dayNextTooltip": "Następny dzień",
+  "dayTodayLabel": "Dzisiaj",
+  "addMealTitle": "Dodaj posiłek",
+  "addMealSubtitle": "Zrób zdjęcie, wybierz z galerii, wpisz ręcznie offline lub przetestuj 3 przykłady demo.",
+  "addOptionCameraTitle": "Zrób zdjęcie posiłku",
+  "addOptionCameraDesc": "Kontekstowy podgląd aparatu z usunięciem EXIF i lokalną weryfikacją.",
+  "addOptionGalleryTitle": "Wybierz z galerii",
+  "addOptionGalleryDesc": "Importuj istniejące zdjęcie JPEG/PNG przetwarzane lokalnie bez zapisu.",
+  "addOptionManualTitle": "Wpis ręczny (Offline)",
+  "addOptionManualDesc": "Wyszukaj produkt w lokalnym katalogu USDA lub wpisz własne wartości na 100 g.",
+  "addOptionDemoTitle": "Przykładowe posiłki demo (3 gotowe)",
+  "addOptionDemoDesc": "Przejrzyj 3 przykłady offline, edytuj gramaturę i zapisz jako wpis demo.",
+  "captureTitle": "Zdjęcie posiłku",
+  "capturePermissionContextTitle": "Dostęp do aparatu",
+  "capturePermissionContextBody": "NutriVision AI używa aparatu wyłącznie do podglądu posiłku. Metadane EXIF są usuwane, a zdjęcie nie jest nigdzie wysyłane bez Twojej zgody.",
+  "captureGrantCameraCta": "Uruchom aparat",
+  "captureShutterCta": "Zrób zdjęcie",
+  "capturePermissionDeniedTitle": "Brak dostępu do aparatu",
+  "capturePermissionDeniedBody": "Bez uprawnień aparatu nadal możesz wybrać zdjęcie z galerii albo wpisać składniki ręcznie offline.",
+  "captureUnavailableTitle": "Aparat niedostępny na tym urządzeniu",
+  "captureUnavailableBody": "Wybierz zdjęcie z galerii lub przejdź do wpisu ręcznego.",
+  "captureOpenGalleryCta": "Wybierz z galerii",
+  "captureManualFallbackCta": "Wpisz ręcznie",
+  "captureCancelledMessage": "Anulowano wybór zdjęcia.",
+  "captureInvalidImageError": "Nie można użyć tego pliku. Wybierz poprawny obraz JPEG lub PNG do 2 MB.",
+  "previewTitle": "Podgląd zdjęcia",
+  "previewSpecs": "{width}×{height} px • {kb} KB • EXIF usunięte",
+  "@previewSpecs": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      },
+      "kb": {
+        "type": "String"
+      }
+    }
+  },
+  "previewOfflineAiNotice": "Analiza live AI jest obecnie wyłączona lub nieskonfigurowana. Aplikacja nigdy nie udaje AI dla dowolnych zdjęć — przejdź do wpisu ręcznego albo trybu demo.",
+  "previewRetakeCta": "Ponów / zmień",
+  "previewContinueManualCta": "Przejdź do wpisu ręcznego",
+  "aiAnalyzeCta": "Analizuj przez AI",
+  "aiAnalyzingProgress": "Analizuję zdjęcie posiłku…",
+  "aiRemainingAttempts": "Pozostałe lokalne próby AI dziś: {remaining} / {limit}",
+  "@aiRemainingAttempts": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "aiConsentTitle": "Wysłać zdjęcie do analizy AI?",
+  "aiConsentBody": "Pomniejszone zdjęcie (bez metadanych EXIF) zostanie wysłane do Firebase AI Logic (Gemini Developer API) wyłącznie w celu oszacowania składników i porcji posiłku.\n\nNie fotografuj osób, twarzy, dokumentów ani wrażliwych danych. Zależnie od planu usługi dane mogą być przetwarzane przez Google zgodnie z regulaminem.\n\nZamiast tego możesz anulować i użyć wpisu ręcznego lub trybu demo offline.",
+  "aiConsentAccept": "Rozumiem, analizuj",
+  "aiConsentDecline": "Anuluj",
+  "aiErrorOffline": "Brak połączenia z internetem. Spróbuj ponownie online lub wpisz posiłek ręcznie.",
+  "aiErrorQuota": "Osiągnięto limit analiz AI. Spróbuj później lub wpisz posiłek ręcznie.",
+  "aiErrorTimeout": "Przekroczono czas analizy (30 s). Sprawdź sieć lub wpisz posiłek ręcznie.",
+  "aiErrorNoFood": "Nie rozpoznano jedzenia na zdjęciu. Zrób nowe zdjęcie lub wpisz składniki ręcznie.",
+  "aiErrorInvalidResponse": "Model zwrócił niepoprawną odpowiedź. Spróbuj ponownie lub wpisz ręcznie.",
+  "aiErrorUnavailable": "Analiza live AI jest obecnie niedostępna. Skorzystaj z trybu demo lub wpisu ręcznego.",
+  "aiErrorBlocked": "Analiza nie mogła zostać ukończona ze względu na zgodę lub zasady bezpieczeństwa.",
+  "aiErrorInvalidInput": "Obraz nie przeszedł walidacji lub inna analiza jest już w toku.",
+  "aiErrorUnknown": "Nieoczekiwany błąd analizy. Użyj wpisu ręcznego.",
+  "mealCategoryBreakfast": "Śniadanie",
+  "mealCategoryLunch": "Obiad",
+  "mealCategoryDinner": "Kolacja",
+  "mealCategorySnack": "Przekąska",
+  "mealSourceManual": "Ręczny",
+  "mealSourceAi": "AI",
+  "mealSourceDemo": "Demo",
+  "mealEditorTitleNew": "Nowy posiłek",
+  "mealEditorTitleEdit": "Edycja posiłku",
+  "mealTitleLabel": "Nazwa posiłku",
+  "mealTitleHint": "np. Kurczak z ryżem",
+  "mealCategoryLabel": "Kategoria",
+  "mealAddFromUsda": "Dodaj z katalogu USDA",
+  "mealAddCustomItem": "Wpisz własny produkt (100 g)",
+  "mealSearchUsdaTitle": "Szukaj w lokalnym katalogu USDA",
+  "mealSearchHint": "Szukaj po polsku lub angielsku (np. ryż, chicken)",
+  "mealSearchEmpty": "Brak pasujących produktów w lokalnym katalogu.",
+  "mealCustomTitle": "Własny produkt (wartości na 100 g)",
+  "mealItemNameLabel": "Nazwa składnika",
+  "mealGramsLabel": "Masa porcji (g)",
+  "mealKcal100gLabel": "Kalorie (kcal / 100 g)",
+  "mealProtein100gLabel": "Białko (g / 100 g)",
+  "mealFat100gLabel": "Tłuszcz (g / 100 g)",
+  "mealCarbs100gLabel": "Węglowodany (g / 100 g)",
+  "mealAddItemCta": "Dodaj składnik",
+  "mealUpdateItemCta": "Zapisz składnik",
+  "mealCancel": "Anuluj",
+  "mealSaveCta": "Zapisz posiłek",
+  "mealNeedsItemsError": "Dodaj co najmniej jeden składnik przed zapisem.",
+  "mealDraftIncompleteWarning": "Uzupełnij brakujące gramatury lub dopasowania USDA przed zapisem.",
+  "mealItemNeedsGrams": "Brak gramatury — kliknij Edytuj, aby wpisać gramy.",
+  "mealItemNeedsNutrition": "Brak dopasowania w lokalnym katalogu USDA — wybierz produkt USDA lub wpisz wartości na 100 g.",
+  "mealItemPickUsda": "Wybierz z USDA",
+  "mealValidationRequired": "Pole wymagane.",
+  "mealValidationGrams": "Wpisz gramy > 0 i <= 5000.",
+  "mealValidationNonNegative": "Wpisz liczbę >= 0.",
+  "mealEditItemTooltip": "Edytuj składnik",
+  "mealDeleteItemTooltip": "Usuń składnik",
+  "mealItemsCount": "{count, plural, =1{1 składnik} few{{count} składniki} many{{count} składników} other{{count} składników}}",
+  "@mealItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mealDetailTitle": "Szczegóły posiłku",
+  "mealNotFound": "Nie znaleziono posiłku.",
+  "mealEditButton": "Edytuj",
+  "mealDeleteButton": "Usuń",
+  "mealDeleteConfirmTitle": "Usunąć posiłek?",
+  "mealDeleteConfirmBody": "Ten posiłek oraz wszystkie jego składniki zostaną trwale usunięte z urządzenia.",
+  "mealDeletedMessage": "Usunięto posiłek.",
+  "diaryTitle": "Dziennik",
+  "diaryEmpty": "Brak posiłków dla wybranej daty.",
+  "statsTitle": "Statystyki",
+  "settingsTitle": "Ustawienia",
+  "settingsLanguageSection": "Język",
+  "settingsLanguageSystem": "Domyślny systemowy",
+  "settingsLanguagePolish": "Polski",
+  "settingsLanguageEnglish": "English",
+  "settingsThemeSection": "Wygląd",
+  "settingsThemeSystem": "Systemowy",
+  "settingsThemeLight": "Jasny",
+  "settingsThemeDark": "Ciemny",
+  "settingsGoalsSection": "Dzienne cele",
+  "settingsSaveGoals": "Zapisz cele",
+  "settingsGoalsSaved": "Cele zapisano lokalnie.",
+  "settingsDemoSection": "Tryb demo i prywatność",
+  "settingsDemoSwitchTitle": "Pokaż oznaczenie trybu demo",
+  "settingsDemoSwitchSubtitle": "Lokalna baza SQLite i katalog USDA działają offline bez zapytań sieciowych.",
+  "settingsAiConsentTitle": "Zgoda na wysyłanie zdjęć do AI",
+  "settingsAiConsentSubtitle": "Zezwól na wysyłanie pomniejszonych zdjęć posiłków do Firebase AI Logic (Gemini Developer API).",
+  "settingsCrashlyticsConsentTitle": "Anonimowe raporty awarii (Crashlytics)",
+  "settingsCrashlyticsConsentSubtitle": "Opcjonalne i domyślnie wyłączone. Wysyła zanonimizowaną diagnostykę bez zdjęć, promptów i danych o posiłkach.",
+  "settingsStageNote": "Bez kont, bez reklam i bez chmury. Wszystkie dane żywieniowe pozostają lokalnie na tym urządzeniu.",
+  "demoIngredientsTitle": "Szacowane składniki",
+  "demoTotalsTitle": "Podsumowanie odżywcze (z lokalnych wartości na 100 g)",
+  "demoSourceLabel": "Źródło: {source}",
+  "@demoSourceLabel": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "demoGramsValue": "{grams} g",
+  "@demoGramsValue": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "demoKcalValue": "{kcal} kcal",
+  "@demoKcalValue": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "demoMacroSummary": "B {protein} g • T {fat} g • W {carbs} g",
+  "@demoMacroSummary": {
+    "placeholders": {
+      "protein": {
+        "type": "String"
+      },
+      "fat": {
+        "type": "String"
+      },
+      "carbs": {
+        "type": "String"
+      }
+    }
+  },
+  "uncertaintyLow": "Niska niepewność",
+  "uncertaintyMedium": "Średnia niepewność",
+  "uncertaintyHigh": "Wysoka niepewność",
+  "disclaimerNoMedicalAdvice": "Wartości mają charakter szacunkowy i nie stanowią porady medycznej.",
+  "loadErrorGeneric": "Nie udało się wczytać danych lokalnych."
+}

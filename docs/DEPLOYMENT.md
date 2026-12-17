@@ -1,0 +1,16 @@
+# Uruchomienie i dystrybucja 1.1
+## Lokalnie
+`cd app`; `flutter pub get`; `flutter run`. Demo bez kont i sieci. Konfiguracja live opcjonalna; build bez Firebase ma działać offline. .gitignore dla .env, key.properties, *.jks, tokenów debug, logów i sekretów. Konfiguracja klienta Firebase nie jest kluczem Gemini.
+## Firebase (po akceptacji)
+1. Zweryfikuj aktualny Spark, darmowy Gemini Developer API, warunki regionalne i prywatność. Utwórz projekt Spark bez billing; zarejestruj Android/iOS z finalnymi ID.
+2. Skonfiguruj FlutterFire CLI (`flutterfire configure`) zgodnie z aktualną dokumentacją, dodaj SDK i inicjalizację opcjonalną. W konsoli uruchom AI Logic z Gemini Developer API, nie Vertex AI. Nie kopiuj klucza Gemini do klienta.
+3. Skonfiguruj App Check i podpisy release (Play App Signing SHA-256), iOS App Attest/DeviceCheck. Sprawdź metryki, egzekwowanie i działanie na fizycznych urządzeniach; debug token wyłącznie lokalnie. APK z GitHuba testuj osobno; jeśli attestation nie działa, oferuj demo, nie wyłączaj ochrony produkcji.
+4. Ustaw Remote Config zgodnie z AI_INTEGRATION, sprawdź limit dostępny w AI Logic oraz limity projektu Gemini. Przetestuj kill switch, quota, brak sieci, model i cold start. Włącz live dopiero po akceptacji prywatności i testach. Crashlytics opcjonalnie po zgodzie i weryfikacji konfiguracji release.
+5. Katalog żywności przygotuj offline z USDA, z wersją i źródłami; nie wymagaj USDA API key w runtime.
+## Utrzymanie
+Brak własnego serwera i okresowego wybudzania projektu. Przed wydaniem sprawdź dostępność po ponownym uruchomieniu, offline i po długiej przerwie. Co pewien czas (propozycja: kwartalnie) sprawdź model, darmowe limity, błędy i wymagania sklepów; aktualizuj zgodny model przez Remote Config, a SDK przez nowe wydanie jeśli konieczne. Brak gwarancji wieczystej dostępności AI. Dokumentuj procedurę awaryjnego wyłączenia AI w konsoli.
+## Android
+Ustal unikalny application ID przed publikacją. Utwórz klucz release, przechowuj poza Git, kopia zapasowa; CI secrets tylko dla zatwierdzonych tagów, nie dla PR z forków. `flutter build apk --release` oraz `flutter build appbundle --release` po konfiguracji podpisu. APK: app/build/app/outputs/flutter-apk/app-release.apk; AAB: app/build/app/outputs/bundle/release/app-release.aab. GitHub Release v1.0.0: APK, SHA256, changelog, instrukcja instalacji, znane ograniczenia. Rekruter może potrzebować zezwolenia na instalację z danego źródła. Nie publikuj debug APK jako finalnego release.
+Google Play: jednorazowa opłata konta standardowo 25 USD (zweryfikuj), aktualne wymagania target SDK, weryfikacja konta, testy zamknięte i dostęp produkcyjny (dla nowych kont osobistych typowo 12 testerów przez 14 dni, zweryfikuj), AAB, Play App Signing, ikona, grafiki, zrzuty, polityka prywatności publiczna, Data Safety, deklaracja zdrowotna, rating, instrukcja dla recenzenta. Zweryfikuj kwalifikowalność typu konta dla funkcji zdrowotnych. Nie publikuj bez akceptacji. Brak opłat za API tylko przy zachowaniu darmowych limitów.
+## iOS
+Kod Flutter współdzielony, sprawdź uprawnienia Info.plist, Xcode, podpis i test fizyczny. IPA z GitHuba nie jest zwykłą metodą instalacji. TestFlight/App Store zwykle wymagają płatnego członkostwa Apple; poza budżetem MVP. Nie deklaruj przetestowanego iOS bez kompilacji/testu.

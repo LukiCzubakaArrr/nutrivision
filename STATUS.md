@@ -1,0 +1,252 @@
+# Stan projektu
+
+## Etap 0 — Audyt środowiska, Git, decyzje
+- Dokumentacja 1.1 rozpakowana do katalogu głównego (`AGENTS.md`, `README.md`, `START_PROMPT.md`, `STATUS.md`, `docs/`). Wszystkie F01–F16 zachowane; limity globalne 20/dzień i 200/miesiąc z v1.0 zastąpione limitami dostawcy i lokalnym limitem UX.
+- Zainicjowano Git oraz dodano `.gitignore` (ochrona `.env`, `key.properties`, `*.jks`, tokenów debug, logów).
+- Zainstalowano Flutter `3.50.2` (channel `stable`, Dart `3.14.2`) w `E:\dev\flutter`, skonfigurowano `ANDROID_HOME`, `JAVA_HOME` (OpenJDK `21.0.6`), `cmdline-tools\latest`, zaakceptowano licencje Android SDK oraz doinstalowano NDK `28.2.13676358`. `flutter doctor -v`: brak błędów.
+- Decyzje otwarte: finalny identyfikator pakietu (roboczy `com.example.nutrivision`), właściciel kont Firebase/Play, aktualny model Gemini Free Tier i limity, źródła/licencje podzbioru USDA, finalna identyfikacja wizualna.
+
+## Etap 1 — Scaffold, router, motywy, ARB, demo shell (2026-12-09)
+- **Zakres**:
+  - Utworzono projekt Flutter w `app/` (Android/iOS, roboczy `applicationId` / bundle ID `com.example.nutrivision`).
+  - Skonfigurowano `app/analysis_options.yaml`, `app/l10n.yaml` oraz minimalne zależności w `app/pubspec.yaml` + `app/pubspec.lock` (`flutter_riverpod: ^3.5.0`, `go_router: ^18.2.0`, `intl: ^0.20.3`, `flutter_localizations`, `material_ui: ^1.1.0`, `flutter_lints: ^6.0.0`).
+  - Wdrożono strukturę Clean Architecture (`app/lib/app/`, `app/lib/core/`, `app/lib/features/`, `app/lib/l10n/`), motywy Material 3 (`#247A55`, jasne `#F7F9F6`, ciemne `#121814`, tryb `system/light/dark`), lokalizację ARB PL/EN bez restartu (`app_en.arb`, `app_pl.arb`), nawigację `GoRouter` (`StatefulShellRoute.indexedStack` + centralny FAB `+`) oraz jawny ekran Demo Shell offline (bez sieci, Firebase i kluczy API).
+- **Zmienione / utworzone pliki**:
+  - `.gitignore`, `STATUS.md`
+  - `app/pubspec.yaml`, `app/pubspec.lock`, `app/l10n.yaml`, `app/analysis_options.yaml`
+  - `app/lib/main.dart`, `app/lib/app/app.dart`, `app/lib/app/bootstrap.dart`
+  - `app/lib/app/providers/app_preferences_provider.dart`, `app/lib/app/theme/app_theme.dart`
+  - `app/lib/app/router/app_routes.dart`, `app/lib/app/router/app_router.dart`, `app/lib/app/router/main_shell_scaffold.dart`
+  - `app/lib/core/clock/app_clock.dart`, `app/lib/core/errors/app_failure.dart`, `app/lib/core/localization/l10n_extension.dart`
+  - `app/lib/features/onboarding/presentation/onboarding_screen.dart`
+  - `app/lib/features/dashboard/presentation/home_screen.dart`
+  - `app/lib/features/meal/presentation/add_meal_screen.dart`
+  - `app/lib/features/diary/presentation/diary_screen.dart`
+  - `app/lib/features/statistics/presentation/stats_screen.dart`
+  - `app/lib/features/settings/presentation/settings_screen.dart`
+  - `app/lib/features/demo/domain/demo_meal_preview.dart`, `app/lib/features/demo/data/demo_fixtures.dart`, `app/lib/features/demo/presentation/demo_badge_banner.dart`, `app/lib/features/demo/presentation/demo_shell_screen.dart`
+  - `app/lib/l10n/app_en.arb`, `app/lib/l10n/app_pl.arb`, `app/lib/l10n/generated/*`
+  - `app/test/features/demo/demo_meal_preview_test.dart`, `app/test/widget_test.dart`
+- **Komendy i wyniki (po ostatniej edycji kodu)**:
+  - `flutter doctor -v`: zielony (`No issues found!`)
+  - `dart format --output=none --set-exit-if-changed lib test`: 26 plików, 0 zmian (OK)
+  - `flutter analyze`: `No issues found!`
+  - `flutter test`: `5/5` testów zaliczonych (kalkulacja demo, nawigacja/tryb demo, przełączanie PL/EN i motywu, skala tekstu 200%)
+  - `flutter build apk --debug`: zbudowano `app/build/app/outputs/flutter-apk/app-debug.apk`
+- **Blokady / uwagi**:
+  - iOS niekompilowany ani nietestowany (środowisko Windows, brak macOS/Xcode).
+  - Nie uruchamiano jeszcze aplikacji na emulatorze/urządzeniu fizycznym w ramach interaktywnej sesji (`adb devices` puste).
+- **Następny krok**:
+  - Przejście do Etapu 2 po akceptacji użytkownika.
+
+## Etap 2 — Drift, katalog USDA, kalkulator odżywczy, pełny onboarding F01 (2026-12-09)
+- **Zakres**:
+  - Dodano zależności lokalnej bazy (`drift: ^2.36.0`, `drift_flutter: ^0.3.1`, `path_provider: ^2.1.6`, `path: ^1.9.1`, `uuid: ^4.7.0` oraz `drift_dev: ^2.36.0`, `build_runner: ^2.17.1` w `dev_dependencies`) i zaktualizowano `app/pubspec.lock`.
+  - Wdrożono schemat Drift/SQLite v1 (`settings`, `meals`, `meal_items`, `foods`, `weight_entries`, `water_entries`) z włączonym `PRAGMA foreign_keys = ON`, indeksami oraz `ON DELETE CASCADE` (`meal_items -> meals`).
+  - Przygotowano dołączony offline katalog 29 podstawowych produktów z USDA FoodData Central SR Legacy (`app/assets/foods/usda_core_v1.json`, `app/assets/foods/LICENSES.md`) oraz idempotentny `FoodCatalogSeeder` uruchamiany w `bootstrap()`.
+  - Zaimplementowano kalkulator odżywczy (`NutritionCalculator`) oraz bezpieczną względem DST obsługę dat lokalnych `YYYY-MM-DD` (`LocalDay`).
+  - Wdrożono repozytoria `DriftSettingsRepository`, `DriftFoodCatalogRepository`, `DriftMealRepository` (transakcyjny zapis, kaskadowe usuwanie, zachowanie snapshotów 100 g).
+  - Rozbudowano Onboarding (F01) o dwukrokowy przepływ (język PL/EN + opcjonalne ręczne cele kcal/B/T/W/woda z walidacją liczb dodatnich i opcją pominięcia) oraz podpięto trwały zapis ustawień i celów w Settings/Home.
+- **Zmienione / utworzone pliki**:
+  - `STATUS.md`
+  - `app/pubspec.yaml`, `app/pubspec.lock`, `app/analysis_options.yaml`
+  - `app/assets/foods/usda_core_v1.json`, `app/assets/foods/LICENSES.md`
+  - `app/lib/core/database/tables.dart`, `app/lib/core/database/app_database.dart`, `app/lib/core/database/app_database.g.dart`, `app/lib/core/database/food_catalog_seeder.dart`
+  - `app/lib/core/nutrition/local_day.dart`, `app/lib/core/nutrition/nutrition_calculator.dart`
+  - `app/lib/app/bootstrap.dart`, `app/lib/app/providers/database_providers.dart`, `app/lib/app/providers/app_preferences_provider.dart`, `app/lib/app/router/app_router.dart`
+  - `app/lib/features/settings/domain/app_settings.dart`, `app/lib/features/settings/domain/settings_repository.dart`, `app/lib/features/settings/data/drift_settings_repository.dart`, `app/lib/features/settings/presentation/goal_form_fields.dart`, `app/lib/features/settings/presentation/settings_screen.dart`
+  - `app/lib/features/meal/domain/meal_models.dart`, `app/lib/features/meal/domain/meal_repository.dart`, `app/lib/features/meal/data/drift_meal_repository.dart`
+  - `app/lib/features/onboarding/presentation/onboarding_screen.dart`, `app/lib/features/dashboard/presentation/home_screen.dart`
+  - `app/lib/l10n/app_en.arb`, `app/lib/l10n/app_pl.arb`, `app/lib/l10n/generated/*`
+  - `app/test/core/nutrition/nutrition_calculator_test.dart`, `app/test/core/database/app_database_test.dart`, `app/test/widget_test.dart`
+- **Komendy i wyniki (po ostatniej edycji kodu)**:
+  - `dart format --output=none --set-exit-if-changed lib test`: 42 pliki, 0 zmian (OK)
+  - `flutter analyze`: `No issues found!`
+  - `flutter test`: `20/20` testów zaliczonych (kalkulator odżywczy, strefa czasu/DST, FK, cascade delete, rollback transakcji, snapshot 100 g, seed USDA i wyszukiwanie PL/EN, trwałość po zamknięciu i ponownym otwarciu SQLite, widgety F01 onboarding/settings/demo/skala 200%)
+  - `flutter build apk --debug`: zbudowano `app/build/app/outputs/flutter-apk/app-debug.apk`
+- **Blokady / uwagi**:
+  - iOS nadal niekompilowany ani nietestowany (Windows, brak macOS/Xcode).
+- **Następny krok**:
+  - Oczekiwanie na akceptację użytkownika przed przejściem do **Etapu 3** (Dashboard dzienny F02, ręczne posiłki F09 z wyszukiwarką katalogu USDA i własnymi produktami, Dziennik F10 z edycją i usuwaniem oraz testami integracyjnymi offline).
+
+## Etap 3 — Dashboard dzienny, ręczne posiłki, dziennik (2026-12-09)
+- **Zakres**:
+  - Rozbudowano repozytorium posiłków i providerów Riverpod o reaktywne strumienie (`watchMealsForDay`, `mealsForDayProvider`, `waterTotalForDayProvider`, `selectedLocalDayProvider`).
+  - Wdrożono **Dashboard dzienny (F02)**: wybór daty (`DaySelectorBar` z obsługą kalendarza), pierścień kalorii (`_CalorieRingPainter`) z tekstem celu/zjedzonych/pozostałych kcal (w tym ujemnych przy przekroczeniu celu), trzy paski makroskładników (B/T/W), kartę podsumowania nawodnienia oraz listę posiłków dnia.
+  - Wdrożono **Ręczny posiłek (F09)** i wspólną **Edycję / Przeliczanie (F07/F08)** w `MealEditorScreen` (`/review`): wybór kategorii, wyszukiwarka lokalnego katalogu USDA (`UsdaSearchSheet` PL/EN z wyborem gramatury), dodawanie i edycja własnych produktów na 100 g (`CustomItemDialog` z wymagalnością pól bez podstawiania zer), natychmiastowe przeliczanie sum oraz atomowy zapis z blokadą podwójnego kliknięcia.
+  - Wdrożono **Dziennik (F10)** z grupowaniem po 4 kategoriach (`Śniadanie`, `Obiad`, `Kolacja`, `Przekąska`) oraz **Szczegóły posiłku (`/meal/:id`)** z edycją i usuwaniem potwierdzonym dialogiem.
+- **Zmienione / utworzone pliki**:
+  - `STATUS.md`
+  - `app/lib/app/providers/database_providers.dart`, `app/lib/app/router/app_routes.dart`, `app/lib/app/router/app_router.dart`
+  - `app/lib/features/dashboard/presentation/home_screen.dart`
+  - `app/lib/features/diary/presentation/diary_screen.dart`
+  - `app/lib/features/meal/domain/meal_repository.dart`, `app/lib/features/meal/data/drift_meal_repository.dart`
+  - `app/lib/features/meal/presentation/add_meal_screen.dart`, `app/lib/features/meal/presentation/day_selector_bar.dart`, `app/lib/features/meal/presentation/meal_localization.dart`, `app/lib/features/meal/presentation/usda_search_sheet.dart`, `app/lib/features/meal/presentation/custom_item_dialog.dart`, `app/lib/features/meal/presentation/meal_editor_screen.dart`, `app/lib/features/meal/presentation/meal_detail_screen.dart`
+  - `app/lib/l10n/app_en.arb`, `app/lib/l10n/app_pl.arb`, `app/lib/l10n/generated/*`
+  - `app/test/widget_test.dart`, `app/test/features/meal/manual_meal_flow_test.dart`
+- **Komendy i wyniki (po ostatniej edycji kodu)**:
+  - `dart format --output=none --set-exit-if-changed lib test`: 49 plików, 0 zmian (OK)
+  - `flutter analyze`: `No issues found!`
+  - `flutter test`: `21/21` testów zaliczonych (w tym pełny przepływ offline: USDA + własny produkt -> zapis -> zamknięcie i ponowne otwarcie SQLite -> dziennik -> edycja -> usunięcie z potwierdzeniem)
+  - `flutter build apk --debug`: zbudowano `app/build/app/outputs/flutter-apk/app-debug.apk`
+- **Blokady / uwagi**:
+  - iOS nadal niekompilowany ani nietestowany (Windows, brak macOS/Xcode).
+- **Następny krok**:
+  - Oczekiwanie na akceptację użytkownika przed przejściem do **Etapu 4** (Aparat F03, galeria F04, podgląd zdjęcia z normalizacją/usunięciem EXIF oraz pełny przepływ edycji i zapisu z 3 własnych/syntetycznych fixture demo offline F16).
+
+## Etap 4 — Aparat, galeria, podgląd, 3 fixture demo offline (2026-12-09)
+- **Zakres**:
+  - Dodano zależności mediów (`camera: ^0.12.2`, `image_picker: ^1.2.4`, `flutter_image_compress: ^2.5.1`) i zaktualizowano `app/pubspec.lock`.
+  - Wdrożono walidację i lokalne przetwarzanie obrazu (`ImageMimeValidator`, `FlutterImageProcessor`): sprawdzenie nagłówków JPEG/PNG i dekodowania, normalizacja orientacji, usunięcie EXIF (`keepExif: false`), skalowanie do maks. dłuższego boku 768 px, kompresja w kierunku 500 KB i twardy limit 2 MB bez zapisywania zdjęć na urządzeniu.
+  - Skonfigurowano uprawnienia i bezpieczeństwo platformowe: `android:allowBackup="false"` w `AndroidManifest.xml` oraz `NSCameraUsageDescription` / `NSPhotoLibraryUsageDescription` w `ios/Runner/Info.plist`; dodano `kotlin.incremental=false` w `android/gradle.properties` dla stabilnej kompilacji na Windows.
+  - Wdrożono `CaptureScreen` (`/capture`) obsługujący kontekstową zgodę na aparat (F03), odmowę uprawnień / brak sprzętu (przejście do galerii lub wpisu ręcznego), wybór z galerii (F04) z obsługą anulowania i błędnego pliku, podgląd zdjęcia (ponów/anuluj/przejdź do wpisu ręcznego bez udawania AI).
+  - Rozszerzono `DemoFixtures` (F16) o 3 kompletne posiłki przykładowe (`assets/demo/chicken_rice.jpg`, `oatmeal_berries.jpg`, `salmon_potatoes.jpg`) z jawnym oznaczeniem demo, ostrzeżeniami i pełnym przepływem edycji w `/review` (`MealDraft`) oraz zapisem do Drift (`source = demo`).
+- **Zmienione / utworzone pliki**:
+  - `STATUS.md`
+  - `app/pubspec.yaml`, `app/pubspec.lock`
+  - `app/android/app/src/main/AndroidManifest.xml`, `app/android/gradle.properties`, `app/ios/Runner/Info.plist`
+  - `app/assets/demo/chicken_rice.jpg`, `app/assets/demo/oatmeal_berries.jpg`, `app/assets/demo/salmon_potatoes.jpg`, `app/assets/demo/LICENSES.md`
+  - `app/lib/app/providers/database_providers.dart`, `app/lib/app/router/app_routes.dart`, `app/lib/app/router/app_router.dart`
+  - `app/lib/features/demo/domain/demo_meal_preview.dart`, `app/lib/features/demo/data/demo_fixtures.dart`, `app/lib/features/demo/presentation/demo_shell_screen.dart`
+  - `app/lib/features/meal/domain/image_processor.dart`, `app/lib/features/meal/domain/media_capture.dart`, `app/lib/features/meal/domain/meal_draft.dart`
+  - `app/lib/features/meal/data/flutter_image_processor.dart`, `app/lib/features/meal/data/device_media_capture.dart`
+  - `app/lib/features/meal/presentation/add_meal_screen.dart`, `app/lib/features/meal/presentation/capture_screen.dart`, `app/lib/features/meal/presentation/meal_editor_screen.dart`
+  - `app/lib/l10n/app_en.arb`, `app/lib/l10n/app_pl.arb`, `app/lib/l10n/generated/*`
+  - `app/test/features/demo/demo_meal_preview_test.dart`, `app/test/features/meal/image_validator_test.dart`, `app/test/features/meal/capture_and_demo_flow_test.dart`, `app/test/widget_test.dart`
+- **Komendy i wyniki (po ostatniej edycji kodu)**:
+  - `dart format --output=none --set-exit-if-changed lib test`: 57 plików, 0 zmian (OK)
+  - `flutter analyze`: `No issues found!`
+  - `flutter test`: `27/27` testów zaliczonych (walidacja MIME/rozmiaru, odmowa aparatu -> galeria/ręczny, anulowanie i błędny plik z galerii, podgląd/ponów, pełny przepływ 3 przykładów demo -> edycja -> zapis -> restart SQLite -> dziennik -> usunięcie)
+  - `flutter build apk --debug`: zbudowano `app/build/app/outputs/flutter-apk/app-debug.apk`
+- **Blokady / uwagi**:
+  - iOS nadal niekompilowany ani nietestowany (Windows, brak macOS/Xcode).
+  - Prawdziwy hardware aparatu i natywna kompresja `flutter_image_compress` nie były uruchamiane na fizycznym Androidzie (testy widgetowe używają bezpiecznych adapterów i syntetycznego 1×1 PNG bez prawdziwych zdjęć).
+- **Następny krok**:
+  - Oczekiwanie na akceptację użytkownika przed przejściem do **Etapu 5** (weryfikacja darmowych planów Firebase Spark / Gemini Developer API i prywatności EOG, integracja `firebase_core`, `firebase_ai`, `firebase_app_check`, `firebase_remote_config`, świadoma zgoda użytkownika, adapter AI z walidacją kontraktu JSON v1, lokalny limit 5 prób/dzień, obsługa błędów i testy adaptera).
+
+## Etap 5 — Firebase AI Logic, App Check, Remote Config, audyt prywatności i adapter AI (2026-12-09)
+- **Weryfikacja planów i prywatności (EOG / Polska)**:
+  - Zweryfikowano warunki **Gemini Developer API Free Tier** (`ai.google.dev/gemini-api/terms`) oraz **Firebase AI Logic** (Spark): dla programisty w EOG/UK/Szwajcarii podczas lokalnych testów obowiązują zasady prywatności Paid (dane nie są używane do trenowania modeli), natomiast regulamin Gemini API **nie zezwala na publiczne udostępnianie aplikacji klienckich opartych o Free Tier użytkownikom końcowym w EOG/UK/Szwajcarii** (wymaga Paid Services / billing lub wyłączenia live AI).
+  - Zgodnie z `AGENTS.md`, `SECURITY.md` i `ROADMAP.md` (zasada zerowego budżetu i bezpieczeństwa ma pierwszeństwo): **nie włączono billing**, domyślny parametr Remote Config `ai_enabled` pozostaje `false`, a funkcja **F05 (live AI)** jest oznaczona jako **zaimplementowana i przetestowana na mockach, ale niewdrożona live** do czasu decyzji właściciela konta oraz konfiguracji prywatnego projektu Spark do smoke testów lub zmiany planu przed publiczną dystrybucją w EOG.
+- **Zakres wdrożony w kodzie**:
+  - Dodano `firebase_core: ^5.2.0`, `firebase_ai: ^5.2.0`, `firebase_app_check: ^0.5.2`, `firebase_remote_config: ^7.1.0` oraz `mocktail: ^1.0.5` (`dev_dependencies`) i `sqlite3: 3.9.3` (`dev_dependencies`) w `app/pubspec.yaml` + `app/pubspec.lock`.
+  - Przygotowano wersjonowaną migrację bazy Drift **v1 → v2** (`ai_consent_granted`, `ai_attempt_day`, `ai_attempt_count` w `settings`) oraz test migracji z zachowaniem istniejących danych.
+  - Wdrożono opcjonalną, nieblokującą inicjalizację `FirebaseBootstrap.initializeSafely()` (App Check: `AndroidDebugProvider` / `AndroidPlayIntegrityProvider`, `AppleDebugProvider` / `AppleAppAttestWithDeviceCheckFallbackProvider`) w `bootstrap()`, bez blokowania startu offline i Demo Mode.
+  - Wdrożono `AiRemoteConfig` + `FirebaseRemoteConfigService` (parametry `ai_enabled=false`, `ai_model`, `daily_local_limit=5`, `image_max_side=768`, `max_output_tokens=1024`, walidacja nazw modeli i zakresów, cache 12 h, zachowanie ostatniej poprawnej konfiguracji).
+  - Wdrożono `AiMealContractParser` (schemat v1, `ok`/`no_food`, maks. 15 składników, `grams` null lub `(0, 5000]`, enum `uncertainty`, `warnings`), `UsdaCatalogMatcher` (dopasowanie do lokalnego katalogu USDA bez podstawiania zer przy braku wpisu), `FirebaseMealAnalyzer` (`FirebaseAI.googleAI()`, `Schema.object`, timeout 30 s, brak automatycznych ponowień, mapowanie błędów bez wycieku surowych wyjątków/sekretów) oraz `AiAnalysisCoordinator` (blokada równoległych prób i lokalny limit dzienny).
+  - Wdrożono świadomą zgodę użytkownika przed wysłaniem zdjęcia (ostrzeżenie przed zdjęciami osób/dokumentów, wgląd/wycofanie zgody w `SettingsScreen`) oraz obsługę niekompletnych pozycji (`needsGrams` / `needsNutritionMatch`) w `MealEditorScreen` (`/review`).
+- **Zmienione / utworzone pliki**:
+  - `STATUS.md`
+  - `app/pubspec.yaml`, `app/pubspec.lock`
+  - `app/lib/core/database/tables.dart`, `app/lib/core/database/app_database.dart`, `app/lib/core/database/app_database.g.dart`
+  - `app/lib/core/firebase/firebase_bootstrap.dart`
+  - `app/lib/app/bootstrap.dart`, `app/lib/app/providers/app_preferences_provider.dart`, `app/lib/app/providers/database_providers.dart`
+  - `app/lib/features/settings/domain/app_settings.dart`, `app/lib/features/settings/data/drift_settings_repository.dart`, `app/lib/features/settings/presentation/settings_screen.dart`
+  - `app/lib/features/demo/presentation/demo_shell_screen.dart`
+  - `app/lib/features/meal/domain/ai_meal_contract.dart`, `app/lib/features/meal/domain/ai_remote_config.dart`, `app/lib/features/meal/domain/meal_analyzer.dart`, `app/lib/features/meal/domain/meal_draft.dart`, `app/lib/features/meal/domain/usda_catalog_matcher.dart`, `app/lib/features/meal/domain/ai_analysis_coordinator.dart`
+  - `app/lib/features/meal/data/firebase_remote_config_service.dart`, `app/lib/features/meal/data/firebase_meal_analyzer.dart`
+  - `app/lib/features/meal/presentation/capture_screen.dart`, `app/lib/features/meal/presentation/meal_editor_screen.dart`
+  - `app/lib/l10n/app_en.arb`, `app/lib/l10n/app_pl.arb`, `app/lib/l10n/generated/*`
+  - `app/test/core/database/app_database_test.dart`, `app/test/features/meal/ai_adapter_test.dart`, `app/test/features/meal/ai_ui_flow_test.dart`, `app/test/features/meal/capture_and_demo_flow_test.dart`
+- **Komendy i wyniki (po ostatniej edycji kodu)**:
+  - `dart format --output=none --set-exit-if-changed lib test`: 67 plików, 0 zmian (OK)
+  - `flutter analyze`: `No issues found!`
+  - `flutter test`: `37/37` testów zaliczonych (w tym migracja SQLite v1→v2, parser kontraktu JSON v1, Remote Config i kill switch, mapowanie błędów SDK, blokada równoległych prób, limit dzienny, dopasowanie USDA, zgoda AI i rozwiązanie brakujących pozycji w `/review`)
+  - `flutter build apk --debug`: zbudowano `app/build/app/outputs/flutter-apk/app-debug.apk`
+- **Blokady / uwagi**:
+  - **F05 (live AI) niewdrożone live**: brak pliku konfiguracyjnego projektu Firebase (`google-services.json` / `firebase_options.dart`) w repozytorium oraz ograniczenie Gemini API Free Tier dla publicznych klientów w EOG/Polsce; live smoke test nie został uruchomiony. Funkcje offline i Demo Mode działają bez blokad.
+  - iOS nadal niekompilowany ani nietestowany (Windows, brak macOS/Xcode).
+- **Następny krok**:
+  - Zakończono Etap 6 — przejście do realizacji Etapu 6 poniżej.
+
+## Etap 6 — Statystyki 7/30 dni, woda, waga oraz pełny reset danych w Ustawieniach (2026-12-10)
+- **Zakres zrealizowany**:
+  - Dodano `fl_chart: ^1.3.2` w `app/pubspec.yaml` + `app/pubspec.lock`.
+  - **Nawodnienie (F13)**: model `WaterEntry`, interfejs `HydrationRepository` i `DriftHydrationRepository` (`maxSinglePortionMl = 10000`, sumy dzienne w oknach, strumień dnia), ekran `WaterScreen` (`/water`) z szybkimi porcjami `+150 / +250 / +500 ml`, formularzem własnej ilości, cofnięciem (`Undo` w `SnackBar`), usuwaniem wpisów oraz szybkim `+250 ml` i przejściem z karty wody na `HomeScreen`.
+  - **Masa ciała (F12)**: model `WeightEntry`, interfejs `WeightRepository` i `DriftWeightRepository` (`maxWeightKg = 500.0`, CRUD z walidacją), ekran `WeightScreen` (`/weight`) z dodawaniem/edycją/usuwaniem pomiarów (wybór daty, bez podstawiania `0` dla dni bez pomiarów) i wykresem trendu `LineChart` z opisem `Semantics`.
+  - **Statystyki 7/30 dni (F11)**: `StatisticsAggregator` wyliczający okna kalendarzowe 7 i 30 dni (rozróżnianie braku dnia od wpisu `0`, średnie wyłącznie z dni zawierających wpisy) oraz `windowStatsProvider`, ekran `StatsScreen` (`/stats`) z przełącznikiem `7 days` / `30 days`, wykresami słupkowymi (`BarChart` dla kalorii i nawodnienia) i liniowym (`LineChart` dla wagi) z etykietami dostępności `Semantics`.
+  - **Pełny reset lokalnych danych w Ustawieniach**: `TempFileCleaner` / `SystemTempFileCleaner` do czyszczenia katalogu tymczasowego, `resetAllLocalData()` w `AppPreferencesNotifier` (transakcyjne czyszczenie posiłków, składników, wody, wagi i ustawień w Drift + czyszczenie plików tymczasowych) oraz dialog potwierdzenia w `SettingsScreen` z przekierowaniem do `/onboarding` i linkami do `/weight` oraz `/water`.
+  - Zaktualizowano lokalizacje `app_en.arb` / `app_pl.arb` i wygenerowano `flutter gen-l10n`.
+- **Zmienione / utworzone pliki**:
+  - `STATUS.md`
+  - `app/pubspec.yaml`, `app/pubspec.lock`
+  - `app/lib/core/storage/temp_file_cleaner.dart`
+  - `app/lib/features/hydration/domain/water_entry.dart`, `app/lib/features/hydration/domain/hydration_repository.dart`, `app/lib/features/hydration/data/drift_hydration_repository.dart`, `app/lib/features/hydration/presentation/water_screen.dart`
+  - `app/lib/features/weight/domain/weight_entry.dart`, `app/lib/features/weight/domain/weight_repository.dart`, `app/lib/features/weight/data/drift_weight_repository.dart`, `app/lib/features/weight/presentation/weight_screen.dart`
+  - `app/lib/features/statistics/domain/statistics_aggregator.dart`, `app/lib/features/statistics/presentation/stats_screen.dart`
+  - `app/lib/features/meal/domain/meal_repository.dart`, `app/lib/features/meal/data/drift_meal_repository.dart`
+  - `app/lib/features/dashboard/presentation/home_screen.dart`, `app/lib/features/settings/presentation/settings_screen.dart`
+  - `app/lib/app/providers/database_providers.dart`, `app/lib/app/providers/app_preferences_provider.dart`, `app/lib/app/router/app_routes.dart`, `app/lib/app/router/app_router.dart`
+  - `app/lib/l10n/app_en.arb`, `app/lib/l10n/app_pl.arb`, `app/lib/l10n/generated/*`
+  - `app/test/features/statistics/statistics_and_tracking_test.dart`, `app/test/features/statistics/tracking_and_reset_flow_test.dart`
+- **Komendy i wyniki (po ostatniej edycji kodu)**:
+  - `flutter gen-l10n`: exit code `0`
+  - `dart format --output=none --set-exit-if-changed lib test`: `79 files (0 changed)` (OK)
+  - `flutter analyze`: `No issues found!`
+  - `flutter test -j 1 --reporter expanded --timeout=20s`: `47/47` testów zaliczonych (w tym `StatisticsAggregator` 7/30 dni z brakującymi dniami vs `0`, granicą miesiąca i zmianą czasu DST; CRUD i walidacje `DriftHydrationRepository`, `DriftWeightRepository`, `DriftMealRepository.getMealsForDays`; przepływy widgetowe nawodnienia z `+250`/`+500`/`+150 ml`, `Undo`, własną porcją, usuwaniem i restartem SQLite; wagi z `LineChart`, edycją, usuwaniem i restartem SQLite; statystyk 7/30 dni z wykresami; oraz pełnego resetu lokalnych danych w Ustawieniach wraz z wywołaniem `TempFileCleaner` i powrotem do `/onboarding`)
+  - `flutter build apk --debug`: zbudowano `app\build\app\outputs\flutter-apk\app-debug.apk`
+- **Blokady / uwagi**:
+  - **F05 (live AI) bez zmian względem Etapu 5**: zaimplementowane i przetestowane na mockach, niewdrożone live (`ai_enabled=false`, brak `google-services.json` / `firebase_options.dart`, ograniczenie Free Tier w EOG).
+  - iOS nadal niekompilowany ani nietestowany (Windows, brak macOS/Xcode).
+- **Następny krok**:
+  - Zakończono Etap 7 — szczegóły poniżej.
+
+## Etap 7 — Dostępność, bezpieczeństwo, benchmark i CI (2026-12-10)
+- **Zakres zrealizowany**:
+  - **Opcjonalny Crashlytics po zgodzie + sanityzacja logów**:
+    - Dodano `firebase_crashlytics: ^6.1.0` w `app/pubspec.yaml` + `app/pubspec.lock`.
+    - Wdrożono `LogSanitizer` (`app/lib/core/telemetry/log_sanitizer.dart`) usuwający ścieżki plików, klucze API Google (`AIza...`), tokeny `Bearer`, adresy e-mail, obiekty JSON oraz obrazy `data:image/...;base64` i ograniczający długość wpisów przed jakimkolwiek raportowaniem.
+    - Wdrożono `CrashReporter` / `FirebaseCrashReporter` (`app/lib/core/telemetry/crash_reporter.dart`) domyślnie wyłączony, aktywowany wyłącznie gdy `Firebase` jest skonfigurowany i użytkownik udzielił świadomej zgody; podpięto w `bootstrap()`, `crashReporterProvider`, `AppPreferencesNotifier` (w tym reset do `false` przy pełnym resecie danych) oraz jako przełącznik w `SettingsScreen`.
+    - Przygotowano wersjonowaną migrację bazy Drift **v2 → v3** (`crashlytics_consent_granted` w `settings`, domyślnie `false`) wraz z `build_runner` i testami migracji `v1 → v3` oraz `v2 → v3` w `app_database_test.dart`.
+  - **Dostępność i kontrast**:
+    - Zweryfikowano kontrast WCAG AA (`>= 4.5:1`) schematów kolorów `AppTheme.light()` i `AppTheme.dark()` oraz minimalny cel dotykowy `>= 48 dp` w `app/test/accessibility_and_security_test.dart`.
+    - Naprawiono przepełnienie `32 px` w pierścieniu kalorii oraz wierszach makro w `HomeScreen` przy skalowaniu czcionki **200%** (`FittedBox.scaleDown` i elastyczne układy `Expanded`/`Flexible`) oraz przetestowano brak `overflow` przy **200%** na ekranach głównych (`Home`, `Diary`, `Stats`, `Settings`, `Weight`, `Water`).
+  - **Bezpieczeństwo, benchmark i CI**:
+    - Dodano statyczne testy higieny bezpieczeństwa (`allowBackup="false"`, `.gitignore`, brak zakodowanych kluczy `AIza...` i brak `vertexAI(` w `lib/`).
+    - Wdrożono ewaluator metryk AI `AiBenchmarkEvaluator` (`app/lib/features/meal/domain/ai_benchmark.dart`) obliczający MAE gramów/kcal, odsetek braków, recall składników oraz medianę/p95 latencji, wraz z protokołem 20+ zważonych posiłków (`app/benchmark/README.md`) i lokalnym benchmarkiem wydajności SQLite/statystyk 30-dniowych (`app/test/performance/local_benchmark_test.dart` — poniżej limitu `1000 ms`).
+    - Skonfigurowano workflow CI w `.github/workflows/ci.yml` (`dart format --output=none --set-exit-if-changed lib test`, `flutter analyze`, `flutter test -j 1`, `flutter build apk --debug`) bez sekretów wydania na PR-ach.
+- **Zmienione / utworzone pliki**:
+  - `STATUS.md`, `.github/workflows/ci.yml`
+  - `app/pubspec.yaml`, `app/pubspec.lock`, `app/benchmark/README.md`
+  - `app/lib/core/telemetry/log_sanitizer.dart`, `app/lib/core/telemetry/crash_reporter.dart`
+  - `app/lib/core/database/tables.dart`, `app/lib/core/database/app_database.dart`, `app/lib/core/database/app_database.g.dart`
+  - `app/lib/app/bootstrap.dart`, `app/lib/app/providers/database_providers.dart`, `app/lib/app/providers/app_preferences_provider.dart`
+  - `app/lib/features/settings/domain/app_settings.dart`, `app/lib/features/settings/data/drift_settings_repository.dart`, `app/lib/features/settings/presentation/settings_screen.dart`
+  - `app/lib/features/dashboard/presentation/home_screen.dart`, `app/lib/features/meal/domain/ai_benchmark.dart`
+  - `app/lib/l10n/app_en.arb`, `app/lib/l10n/app_pl.arb`, `app/lib/l10n/generated/*`
+  - `app/test/core/database/app_database_test.dart`, `app/test/core/telemetry/telemetry_and_benchmark_test.dart`, `app/test/performance/local_benchmark_test.dart`, `app/test/accessibility_and_security_test.dart`
+- **Komendy i wyniki (po ostatniej edycji kodu)**:
+  - `dart run build_runner build --delete-conflicting-outputs` i `flutter gen-l10n`: kod wyjścia `0`
+  - `dart format --output=none --set-exit-if-changed lib test`: `85 files (0 changed)` (OK)
+  - `flutter analyze`: `No issues found!`
+  - `flutter test -j 1 --reporter expanded --timeout=20s`: `58/58` testów zaliczonych (`All tests passed!`)
+  - `flutter build apk --debug`: zbudowano `app\build\app\outputs\flutter-apk\app-debug.apk`
+- **Blokady / uwagi**:
+  - **Ręczny benchmark AI (20+ zważonych posiłków) oraz F05 live**: nieuruchomione z powodu braku plików konfiguracyjnych Firebase i ograniczenia Gemini Developer API Free Tier dla publicznych klientów w EOG (brak wymyślonych wyników dokładności AI).
+  - Testy na fizycznym urządzeniu Android (debug i release APK) oraz zdalne uruchomienie `.github/workflows/ci.yml` nie były jeszcze wykonywane.
+  - iOS nadal niekompilowany ani nietestowany (Windows, brak macOS/Xcode).
+- **Następny krok**:
+  - Zakończono Etap 8 (przygotowanie release i dokumentacji portfolio) — szczegóły poniżej.
+
+## Etap 8 — Dokumentacja portfolio, polityka prywatności, changelog i konfiguracja release (2026-12-10)
+- **Zakres zrealizowany**:
+  - **Konfiguracja podpisu release Android**: w `app/android/app/build.gradle.kts` dodano obsługę `android/key.properties` (`releaseSigningReady`) oraz opcjonalnej flagi `-PNUTRIVISION_APPLICATION_ID=...` bez automatycznego podpisywania wydania `release` kluczami `debug` (usunięto `signingConfigs.getByName("debug")` z `buildTypes.release`); dodano szablon `app/android/key.properties.example`.
+  - **Polityka prywatności i Data Safety**: utworzono `PRIVACY_POLICY.md` (PL/EN) spójną z kodem (`Drift` lokalnie, `android:allowBackup="false"`, lokalne usuwanie EXIF, wyłączone domyślnie AI i Crashlytics, `LogSanitizer`, brak porad medycznych, mapowanie Play Data Safety).
+  - **Changelog i lista kontrolna release**: utworzono `CHANGELOG.md` (`1.0.0+1`) oraz `RELEASE_CHECKLIST.md` z procedurą generowania klucza poza Git, sumy SHA-256, weryfikacji na urządzeniu fizycznym i awaryjnego wyłączenia AI.
+  - **Dokumentacja portfolio**: zaktualizowano główny `README.md` oraz `app/README.md` (status F01–F16, komendy weryfikacji, jawne ograniczenia F05 live / benchmarku 20 posiłków / iOS).
+  - **Testy higieny release**: rozszerzono `app/test/accessibility_and_security_test.dart` o weryfikację braku podpisu `debug` w `buildTypes.release`, obecności szablonu `key.properties.example` oraz dokumentów wydania.
+- **Zmienione / utworzone pliki**:
+  - `STATUS.md`, `README.md`, `PRIVACY_POLICY.md`, `CHANGELOG.md`, `RELEASE_CHECKLIST.md`
+  - `app/README.md`, `app/android/app/build.gradle.kts`, `app/android/key.properties.example`
+  - `app/test/accessibility_and_security_test.dart`
+- **Komendy i wyniki (po ostatniej edycji kodu)**:
+  - `dart format --output=none --set-exit-if-changed lib test`: `85 files (0 changed)` (OK)
+  - `flutter analyze`: `No issues found!`
+  - `flutter test -j 1 --reporter expanded --timeout=20s`: `58/58` testów zaliczonych (`All tests passed!`)
+  - `flutter build apk --debug`: zbudowano `app\build\app\outputs\flutter-apk\app-debug.apk`
+  - `flutter build apk --release`: zbudowano **podpisany** `app\build\app\outputs\flutter-apk\app-release.apk` (`67739390` B / `64.6MB`, `SHA-256`: `83C85346E2F42E679181D9DB071AD6D69CFA7ABE17A951E03CFE450CC56EF439`), zweryfikowany `apksigner verify --print-certs` (`CN=LukiCzubakaArrr, O=NutriVision AI, C=PL`)
+- **Blokady / wymagane decyzje autora przed publikacją (GitHub Release / Google Play)**:
+  - **Test fizyczny Android i publikacja**: wymagane testy debug i podpisanego release APK na fizycznym urządzeniu Android oraz jawna zgoda autora przed wysłaniem `git push` i publikacją GitHub Release lub Google Play (`docs/DEPLOYMENT.md`, `AGENTS.md`).
+  - **F05 live AI i iOS**: bez zmian (F05 wyłączone domyślnie `ai_enabled=false` bez konfiguracji Firebase/billing w EOG; iOS niekompilowany ani nietestowany na Windows).
+- **Następny krok**:
+  - Podpisany `app-release.apk` został zbudowany i zweryfikowany lokalnie; `git commit`, `git push -u origin main`, testy na telefonie Android oraz ewentualny GitHub Release czekają na Twoje potwierdzenie.
